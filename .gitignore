@@ -6,6 +6,10 @@
 /.next
 /out
 
+# local side-by-side preview of the previous committed version
+/.previous-version
+/.previous-version.zip
+
 # local environment files
 .env*
 !.env.example

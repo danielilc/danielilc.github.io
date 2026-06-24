@@ -3,82 +3,68 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
-  --color-surface-strong: var(--surface-strong);
   --color-line: var(--line);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-sans-stack);
   --font-mono: var(--font-mono-stack);
 }
 
 :root {
-  --background: #070b12;
-  --surface: #0b111b;
-  --surface-strong: #101925;
-  --line: #1c2a39;
-  --foreground: #edf4fb;
-  --muted: #91a2b5;
-  --accent: #61dafb;
-  --accent-soft: #153545;
-  --font-sans-stack: "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, sans-serif;
-  --font-mono-stack: "Cascadia Code", "SFMono-Regular", Consolas,
-    "Liberation Mono", monospace;
+  --background: #080b0a;
+  --surface: #0d1210;
+  --line: #1d2a25;
+  --foreground: #f0f5f2;
+  --muted: #84968e;
+  --accent: #10b981;
+  --font-sans-stack: Inter, "SF Pro Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono-stack: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", Consolas, monospace;
 }
 
 * {
+  box-sizing: border-box;
   border-color: var(--line);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 4rem;
+  background: var(--background);
 }
 
 body {
   min-height: 100vh;
-  background: var(--background);
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
   color: var(--foreground);
   font-family: var(--font-sans-stack);
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  content: "";
-  pointer-events: none;
-  background-image: linear-gradient(rgba(97, 218, 251, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(97, 218, 251, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
-}
-
-body::after {
-  position: fixed;
-  top: -20rem;
-  left: 50%;
-  z-index: -1;
-  width: 56rem;
-  height: 42rem;
-  content: "";
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(36, 173, 220, 0.13), transparent 66%);
-  transform: translateX(-50%);
-  filter: blur(24px);
+body.modal-open {
+  overflow: hidden;
 }
 
 ::selection {
-  background: rgba(97, 218, 251, 0.24);
-  color: var(--foreground);
+  background: rgba(16, 185, 129, 0.3);
+  color: white;
 }
 
 a,
 button {
   -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
 }
 
 :focus-visible {
@@ -90,33 +76,162 @@ button {
   text-wrap: balance;
 }
 
-.panel-highlight {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* A single radial glow replaces GPU-heavy canvas / WebGL decoration. */
+.hero-glow {
+  position: absolute;
+  top: 10%;
+  right: -14rem;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1), transparent 68%);
+  filter: blur(10px);
 }
 
-.panel-highlight::before {
+.lab-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-mono-stack);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.lab-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.lab-button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #03120c;
+}
+
+.lab-button-primary:hover {
+  background: #34d399;
+  color: #03120c;
+}
+
+.lab-card,
+.project-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.lab-card::before,
+.project-card::before {
   position: absolute;
-  inset: 0 0 auto 0;
-  z-index: -1;
-  height: 9rem;
+  top: -1px;
+  right: -1px;
+  width: 30px;
+  height: 30px;
+  border-top: 1px solid transparent;
+  border-right: 1px solid transparent;
   content: "";
-  background: linear-gradient(180deg, rgba(97, 218, 251, 0.06), transparent);
   pointer-events: none;
+  transition: border-color 180ms ease;
+}
+
+.lab-card:hover::before,
+.project-card:hover::before {
+  border-color: var(--accent);
+}
+
+.lab-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.1), transparent 42%);
+  transition: opacity 240ms ease;
+}
+
+.lab-card:hover::after {
+  opacity: 1;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+  color: var(--muted);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.contact-link span:first-child {
+  color: #dce7e2;
+}
+
+.contact-link:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--accent);
+}
+
+.type-cursor {
+  animation: cursor-blink 0.8s steps(1) infinite;
+}
+
+.modal-shell {
+  animation: modal-fade 180ms ease-out both;
+}
+
+.modal-panel {
+  animation: modal-rise 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  scrollbar-color: #274239 transparent;
+  scrollbar-width: thin;
+}
+
+.terminal-output {
+  scrollbar-color: #274239 transparent;
+  scrollbar-width: thin;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 639px) {
+  .lab-button {
+    width: 100%;
+  }
+
+  .hero-glow {
+    right: -26rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

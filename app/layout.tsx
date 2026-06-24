@@ -1,19 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // CUSTOMIZE: Update the name and description before deploying.
-  title: "Your Name | Student Software Engineer",
+  title: "Danielius Ilčišin — Engineer, Programmer & Researcher",
   description:
-    "A Lithuanian student building practical software for education, data, and engineering.",
+    "MIT application portfolio connecting computer science, hardware engineering, and environmental research.",
   metadataBase: new URL("https://example.com"),
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Your Name | Student Software Engineer",
+    title: "Danielius Ilčišin — Engineering Portfolio",
     description:
-      "Practical software projects across education, data, and engineering.",
+      "Software, electronics, and environmental observation turned into testable systems.",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#080b0a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
