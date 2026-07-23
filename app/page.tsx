@@ -13,7 +13,7 @@ const profile = {
   github: "https://github.com/danielilc",
   linkedin:
     "https://www.linkedin.com/in/danielius-il%C4%8Di%C5%A1in-8b895935b/",
-  cv: "/danielius-ilcisin-academic-cv.pdf",
+  cv: "danielius-ilcisin-academic-cv.pdf",
 };
 
 const focusAreas = [

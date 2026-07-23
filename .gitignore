@@ -18,6 +18,10 @@
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+next-dev.*.log
+
+# leftover local assets from other previews
+/public/images/
 
 # editor and operating system files
 .DS_Store
